@@ -1,0 +1,16 @@
+{% extends "diary/base.html" %}
+{% block content %}
+<h2>My Diary</h2>
+
+<ul class="entry-list">
+  {% for entry in entries %}
+    <li>
+      <a href="{% url 'entry_detail' entry.pk %}">{{ entry.title }}</a>
+      <div class="entry-date">{{ entry.created_at|date:"M d, Y" }}</div>
+    </li>
+  {% empty %}
+    <p>No entries yet.</p>
+  {% endfor %}
+</ul>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Diary</title>
+  <link rel="stylesheet" href="{% static 'diary/css/style.css' %}">
+</head>
+<body>
+  <nav>
+    <h1>My Diary</h1>
+    <a href="{% url 'entry_list' %}">Home</a>
+    <a href="{% url 'entry_create' %}">New Entry</a>
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

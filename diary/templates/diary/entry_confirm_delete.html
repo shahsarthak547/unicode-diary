@@ -1,0 +1,9 @@
+{% extends "diary/base.html" %}
+{% block content %}
+<h2 class="delete-warning">Delete "{{ entry.title }}"?</h2>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Yes, delete</button>
+  <a class="btn" href="{% url 'entry_detail' entry.pk %}">Cancel</a>
+</form>
+{% endblock %}

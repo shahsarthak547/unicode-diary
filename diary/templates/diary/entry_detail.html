@@ -1,0 +1,13 @@
+{% extends "diary/base.html" %}
+{% block content %}
+<div class="entry-detail">
+  <h2>{{ entry.title }}</h2>
+  <p>{{ entry.content }}</p>
+  <p class="meta">
+    Mood: {{ entry.mood }} | Weather: {{ entry.weather }}<br>
+    Created: {{ entry.created_at|date:"M d, Y H:i" }}
+  </p>
+  <a class="btn" href="{% url 'entry_update' entry.pk %}">Edit</a>
+  <a class="btn" href="{% url 'entry_delete' entry.pk %}">Delete</a>
+</div>
+{% endblock %}
